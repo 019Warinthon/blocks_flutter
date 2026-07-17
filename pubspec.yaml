@@ -1,0 +1,51 @@
+name: blocks_flutter
+description: Beautiful Flutter UI blocks — ready to use components inspired by blocks.so
+version: 1.0.0
+
+homepage: https://github.com/your-username/blocks_flutter
+
+environment:
+  sdk: ^3.10.4
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Fonts
+  google_fonts: ^6.2.1
+
+  # Charts
+  fl_chart: ^0.70.2
+
+  # Animations
+  flutter_animate: ^4.5.2
+
+  # Icons
+  lucide_icons: ^0.257.0
+
+  # Progress indicators
+  percent_indicator: ^4.2.4
+
+  # Image Picker (File Upload blocks)
+  image_picker: ^1.1.2
+
+  # Shimmer loading
+  shimmer: ^3.0.0
+
+  # Intl (date formatting)
+  intl: ^0.19.0
+  # State management (app shell)
+  flutter_riverpod: ^3.3.2
+
+  # Navigation (app shell)
+  go_router: ^15.1.2
+  shared_preferences: ^2.5.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
