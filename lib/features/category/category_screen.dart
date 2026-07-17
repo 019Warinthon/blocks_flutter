@@ -44,6 +44,7 @@ class CategoryScreen extends StatelessWidget {
               MaterialPageRoute(
                 builder: (_) => _BlockPreviewScreen(
                   title: block.name,
+                  isPage: block.isPage,
                   child: block.builder(context),
                 ),
               ),
@@ -84,8 +85,13 @@ class CategoryScreen extends StatelessWidget {
 class _BlockPreviewScreen extends StatelessWidget {
   final String title;
   final Widget child;
+  final bool isPage;
 
-  const _BlockPreviewScreen({required this.title, required this.child});
+  const _BlockPreviewScreen({
+    required this.title,
+    required this.child,
+    required this.isPage,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -105,10 +111,14 @@ class _BlockPreviewScreen extends StatelessWidget {
           child: Container(color: border, height: 1),
         ),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: child,
-      ),
+      body: isPage
+          ? child
+          : SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Center(
+                child: child,
+              ),
+            ),
     );
   }
 }
@@ -117,11 +127,13 @@ class _BlockPreviewScreen extends StatelessWidget {
 class BlockEntry {
   final String name;
   final String? description;
+  final bool isPage;
   final Widget Function(BuildContext context) builder;
 
   const BlockEntry({
     required this.name,
     this.description,
+    this.isPage = false,
     required this.builder,
   });
 }
