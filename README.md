@@ -27,7 +27,7 @@ Add to your `pubspec.yaml`:
 dependencies:
   blocks_flutter:
     git:
-      url: https://github.com/xxx/blocks_flutter
+      url: https://github.com/019Warinthon/blocks_flutter
     # or local:
     # path: ../blocks_flutter
 ```
