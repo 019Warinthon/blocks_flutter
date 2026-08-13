@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,7 +7,8 @@ import '../../theme/app_colors.dart';
 /// Full-screen welcome with logo, title, description, and a single CTA button.
 /// Web source: blocks.so/onboarding-01
 class OnboardingFlow extends StatelessWidget {
-  const OnboardingFlow({super.key, this.onGetStarted, this.onSignIn});
+  final bool useScaffold;
+  const OnboardingFlow({ this.useScaffold = true, super.key, this.onGetStarted, this.onSignIn });
 
   final VoidCallback? onGetStarted;
   final VoidCallback? onSignIn;
@@ -21,9 +22,7 @@ class OnboardingFlow extends StatelessWidget {
     final primary = isDark ? AppColors.primaryDark : AppColors.primaryLight;
     final primaryFg = isDark ? AppColors.primaryForegroundDark : AppColors.primaryForegroundLight;
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: SafeArea(
+    final bodyContent = SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 32),
           child: Column(
@@ -85,7 +84,12 @@ class OnboardingFlow extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
+      );
+        return useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 }

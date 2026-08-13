@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -297,15 +297,18 @@ class _GridList02State extends State<GridListLinks> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    item.author,
-                    style: GoogleFonts.inter(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: fg,
+                  Expanded(
+                    child: Text(
+                      item.author,
+                      style: GoogleFonts.inter(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: fg,
+                      ),
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  const Spacer(),
+                  const SizedBox(width: 8),
                   Text(
                     item.readTime,
                     style: GoogleFonts.inter(fontSize: 12, color: muted),

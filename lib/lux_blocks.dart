@@ -1,8 +1,8 @@
-﻿/// blocks_flutter — Beautiful Flutter UI blocks inspired by blocks.so
+/// lux_blocks — Beautiful Flutter UI blocks inspired by blocks.so
 ///
 /// Import this single file to get access to all blocks, themes, and widgets:
 /// ```dart
-/// import 'package:blocks_flutter/blocks_flutter.dart';
+/// import 'package:lux_blocks/lux_blocks.dart';
 /// ```
 library;
 

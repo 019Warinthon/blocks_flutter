@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,7 +7,8 @@ import '../../theme/app_colors.dart';
 /// Welcome screen with a list of key feature highlights with icons.
 /// Web source: blocks.so/onboarding-03
 class OnboardingSteps extends StatelessWidget {
-  const OnboardingSteps({super.key, this.onContinue});
+  final bool useScaffold;
+  const OnboardingSteps({ this.useScaffold = true, super.key, this.onContinue });
 
   final VoidCallback? onContinue;
 
@@ -28,9 +29,7 @@ class OnboardingSteps extends StatelessWidget {
     final primaryFg = isDark ? AppColors.primaryForegroundDark : AppColors.primaryForegroundLight;
     final border = isDark ? AppColors.borderDark : AppColors.borderLight;
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: SafeArea(
+    final bodyContent = SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(28),
           child: Column(
@@ -98,8 +97,13 @@ class OnboardingSteps extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
+      );
+        return useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 }
 

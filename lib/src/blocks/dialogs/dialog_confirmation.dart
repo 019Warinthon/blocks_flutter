@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -11,7 +11,7 @@ import '../../theme/app_colors.dart';
 ///
 /// Usage:
 /// ```dart
-/// import 'package:blocks_flutter/blocks_flutter.dart';
+/// import 'package:lux_blocks/lux_blocks.dart';
 ///
 /// showDialog(
 ///   context: context,

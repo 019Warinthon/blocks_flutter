@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,7 +7,8 @@ import '../../theme/app_colors.dart';
 /// Passwordless sign-in — enter email to receive magic link, plus enterprise SSO option.
 /// Web source: blocks.so/login-06
 class LoginMagicLink extends StatefulWidget {
-  const LoginMagicLink({super.key, this.onMagicLink, this.onSSO});
+  final bool useScaffold;
+  const LoginMagicLink({ this.useScaffold = true, super.key, this.onMagicLink, this.onSSO });
 
   final void Function(String email)? onMagicLink;
   final VoidCallback? onSSO;
@@ -38,9 +39,7 @@ class _Login06State extends State<LoginMagicLink> {
     final primaryFg = isDark ? AppColors.primaryForegroundDark : AppColors.primaryForegroundLight;
     final secondary = isDark ? AppColors.secondaryDark : AppColors.secondaryLight;
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: Center(
+    final bodyContent = Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
@@ -51,8 +50,13 @@ class _Login06State extends State<LoginMagicLink> {
             ),
           ),
         ),
-      ),
-    );
+      );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 
   Widget _formView(bool isDark, Color fg, Color muted, Color border, Color inputFill, Color primary, Color primaryFg, Color secondary) {

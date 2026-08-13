@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,7 +7,8 @@ import '../../theme/app_colors.dart';
 /// Minimal login with email field and Google social button.
 /// Web source: blocks.so/login-01
 class LoginEmailGoogle extends StatefulWidget {
-  const LoginEmailGoogle({super.key, this.onEmailSignIn, this.onGoogleSignIn});
+  final bool useScaffold;
+  const LoginEmailGoogle({ this.useScaffold = true, super.key, this.onEmailSignIn, this.onGoogleSignIn });
 
   final void Function(String email)? onEmailSignIn;
   final VoidCallback? onGoogleSignIn;
@@ -36,9 +37,7 @@ class _Login01State extends State<LoginEmailGoogle> {
     final primary = isDark ? AppColors.primaryDark : AppColors.primaryLight;
     final primaryFg = isDark ? AppColors.primaryForegroundDark : AppColors.primaryForegroundLight;
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: Center(
+    final bodyContent = Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
@@ -149,8 +148,13 @@ class _Login01State extends State<LoginEmailGoogle> {
             ),
           ),
         ),
-      ),
-    );
+      );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 
   InputDecoration _inputDeco(String hint, Color fill, Color muted, Color border, Color fg) =>

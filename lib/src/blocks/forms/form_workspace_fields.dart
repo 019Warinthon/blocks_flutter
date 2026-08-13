@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,7 +7,8 @@ import '../../theme/app_colors.dart';
 /// Standard contact form with name, email, subject, and message fields.
 /// Web source: blocks.so/form-01
 class FormWorkspaceFields extends StatefulWidget {
-  const FormWorkspaceFields({super.key, this.onSubmit});
+  final bool useScaffold;
+  const FormWorkspaceFields({ this.useScaffold = true, super.key, this.onSubmit });
 
   final void Function(Map<String, String> data)? onSubmit;
 
@@ -57,9 +58,7 @@ class _Form01State extends State<FormWorkspaceFields> {
     final cardBg = isDark ? AppColors.cardDark : AppColors.cardLight;
 
     if (_submitted) {
-      return Scaffold(
-        backgroundColor: bg,
-        body: Center(
+      final bodyContent = Center(
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             Container(
               width: 64, height: 64,
@@ -76,8 +75,13 @@ class _Form01State extends State<FormWorkspaceFields> {
               child: Text('Send another', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w500, color: fg)),
             ),
           ]),
-        ),
-      );
+        );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
     }
 
     InputDecoration deco(String label, String hint, {int maxLines = 1}) => InputDecoration(
@@ -94,9 +98,7 @@ class _Form01State extends State<FormWorkspaceFields> {
       focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppColors.radiusMd), borderSide: const BorderSide(color: AppColors.destructiveLight, width: 1.5)),
     );
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: Center(
+    final bodyContent = Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
@@ -165,8 +167,13 @@ class _Form01State extends State<FormWorkspaceFields> {
             ),
           ),
         ),
-      ),
-    );
+      );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 
   Widget _buildField(

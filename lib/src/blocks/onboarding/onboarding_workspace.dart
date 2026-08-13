@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,7 +7,8 @@ import '../../theme/app_colors.dart';
 /// 3-step paginated onboarding with illustrations, dots indicator, and Next/Skip buttons.
 /// Web source: blocks.so/onboarding-02
 class OnboardingWorkspace extends StatefulWidget {
-  const OnboardingWorkspace({super.key, this.onFinish, this.onSkip});
+  final bool useScaffold;
+  const OnboardingWorkspace({ this.useScaffold = true, super.key, this.onFinish, this.onSkip });
 
   final VoidCallback? onFinish;
   final VoidCallback? onSkip;
@@ -50,9 +51,7 @@ class _Onboarding02State extends State<OnboardingWorkspace> {
     final primaryFg = isDark ? AppColors.primaryForegroundDark : AppColors.primaryForegroundLight;
     final secondary = isDark ? AppColors.secondaryDark : AppColors.secondaryLight;
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: SafeArea(
+    final bodyContent = SafeArea(
         child: Column(
           children: [
             // Skip button
@@ -143,8 +142,13 @@ class _Onboarding02State extends State<OnboardingWorkspace> {
             const SizedBox(height: 32),
           ],
         ),
-      ),
-    );
+      );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 }
 

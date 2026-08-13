@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -77,7 +77,13 @@ class _Table03State extends State<TableFilters> {
       child: GestureDetector(
         onTap: () => _sort(col),
         child: Row(children: [
-          Text(label, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: muted)),
+          Flexible(
+            child: Text(
+              label,
+              style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: muted),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
           const SizedBox(width: 2),
           Icon(
             _sortCol == col ? (_sortAsc ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded) : Icons.unfold_more_rounded,

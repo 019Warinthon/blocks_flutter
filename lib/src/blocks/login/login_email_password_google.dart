@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,7 +7,8 @@ import '../../theme/app_colors.dart';
 /// Standard login form with email, password fields and Google button.
 /// Web source: blocks.so/login-02
 class LoginEmailPasswordGoogle extends StatefulWidget {
-  const LoginEmailPasswordGoogle({super.key, this.onSignIn, this.onGoogleSignIn});
+  final bool useScaffold;
+  const LoginEmailPasswordGoogle({ this.useScaffold = true, super.key, this.onSignIn, this.onGoogleSignIn });
 
   final void Function(String email, String password)? onSignIn;
   final VoidCallback? onGoogleSignIn;
@@ -51,9 +52,7 @@ class _Login02State extends State<LoginEmailPasswordGoogle> {
           focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppColors.radiusMd), borderSide: BorderSide(color: fg, width: 1.5)),
         );
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: Center(
+    final bodyContent = Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
@@ -157,7 +156,12 @@ class _Login02State extends State<LoginEmailPasswordGoogle> {
             ),
           ),
         ),
-      ),
-    );
+      );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 }

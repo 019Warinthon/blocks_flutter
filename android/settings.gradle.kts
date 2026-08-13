@@ -1,4 +1,4 @@
-rootProject.name = "blocks_flutter"
+rootProject.name = "lux_blocks"
 
 pluginManagement {
     val flutterSdkPath =

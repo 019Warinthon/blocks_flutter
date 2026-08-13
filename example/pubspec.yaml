@@ -9,7 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  blocks_flutter:
+  lux_blocks:
     path: ../
   google_fonts: ^6.2.1
   go_router: ^15.1.2

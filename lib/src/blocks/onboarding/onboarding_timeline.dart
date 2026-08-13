@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,7 +7,8 @@ import '../../theme/app_colors.dart';
 /// Plan selection step with 3 pricing tiers — Free, Pro, Enterprise.
 /// Web source: blocks.so/onboarding-06
 class OnboardingTimeline extends StatefulWidget {
-  const OnboardingTimeline({super.key, this.onSelect});
+  final bool useScaffold;
+  const OnboardingTimeline({ this.useScaffold = true, super.key, this.onSelect });
 
   final void Function(String plan)? onSelect;
 
@@ -36,9 +37,7 @@ class _Onboarding06State extends State<OnboardingTimeline> {
     final secondary = isDark ? AppColors.secondaryDark : AppColors.secondaryLight;
     final cardBg = isDark ? AppColors.cardDark : AppColors.cardLight;
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: SafeArea(
+    final bodyContent = SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Column(
@@ -142,8 +141,13 @@ class _Onboarding06State extends State<OnboardingTimeline> {
             ],
           ),
         ),
-      ),
-    );
+      );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 }
 

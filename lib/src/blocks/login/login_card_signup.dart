@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,7 +7,8 @@ import '../../theme/app_colors.dart';
 /// Full signup form inside a card with name, email, password fields.
 /// Web source: blocks.so/login-05
 class LoginCardSignup extends StatefulWidget {
-  const LoginCardSignup({super.key, this.onSignUp});
+  final bool useScaffold;
+  const LoginCardSignup({ this.useScaffold = true, super.key, this.onSignUp });
 
   final void Function(String name, String email, String password)? onSignUp;
 
@@ -57,9 +58,7 @@ class _Login05State extends State<LoginCardSignup> {
           focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppColors.radiusMd), borderSide: BorderSide(color: fg, width: 1.5)),
         );
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: Center(
+    final bodyContent = Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
@@ -184,7 +183,12 @@ class _Login05State extends State<LoginCardSignup> {
             ),
           ),
         ),
-      ),
-    );
+      );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 }

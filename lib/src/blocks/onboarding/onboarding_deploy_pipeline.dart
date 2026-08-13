@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -8,7 +8,8 @@ import '../../theme/app_colors.dart';
 /// and quick-action shortcut buttons.
 /// Web source: blocks.so/onboarding-07
 class OnboardingDeployPipeline extends StatefulWidget {
-  const OnboardingDeployPipeline({super.key, this.onGoToDashboard, this.userName = 'there'});
+  final bool useScaffold;
+  const OnboardingDeployPipeline({ this.useScaffold = true, super.key, this.onGoToDashboard, this.userName = 'there' });
 
   final VoidCallback? onGoToDashboard;
   final String userName;
@@ -55,9 +56,7 @@ class _Onboarding07State extends State<OnboardingDeployPipeline> with SingleTick
     final primaryFg = isDark ? AppColors.primaryForegroundDark : AppColors.primaryForegroundLight;
     final cardBg = isDark ? AppColors.cardDark : AppColors.cardLight;
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: SafeArea(
+    final bodyContent = SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(28),
           child: Column(
@@ -187,8 +186,13 @@ class _Onboarding07State extends State<OnboardingDeployPipeline> with SingleTick
             ],
           ),
         ),
-      ),
-    );
+      );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 }
 

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,7 +7,8 @@ import '../../theme/app_colors.dart';
 /// Company domain-based SSO with workspace URL input.
 /// Web source: blocks.so/login-08
 class LoginSSO extends StatefulWidget {
-  const LoginSSO({super.key, this.onContinue, this.onBack});
+  final bool useScaffold;
+  const LoginSSO({ this.useScaffold = true, super.key, this.onContinue, this.onBack });
 
   final void Function(String domain)? onContinue;
   final VoidCallback? onBack;
@@ -37,9 +38,7 @@ class _Login08State extends State<LoginSSO> {
     final primaryFg = isDark ? AppColors.primaryForegroundDark : AppColors.primaryForegroundLight;
     final secondary = isDark ? AppColors.secondaryDark : AppColors.secondaryLight;
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: Center(
+    final bodyContent = Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
@@ -149,7 +148,12 @@ class _Login08State extends State<LoginSSO> {
             ),
           ),
         ),
-      ),
-    );
+      );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 }

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,7 +7,8 @@ import '../../theme/app_colors.dart';
 /// Onboarding step to invite team members via email with role selection.
 /// Web source: blocks.so/onboarding-05
 class OnboardingActivityFeed extends StatefulWidget {
-  const OnboardingActivityFeed({super.key, this.onInvite, this.onSkip});
+  final bool useScaffold;
+  const OnboardingActivityFeed({ this.useScaffold = true, super.key, this.onInvite, this.onSkip });
 
   final void Function(List<String> emails)? onInvite;
   final VoidCallback? onSkip;
@@ -62,9 +63,7 @@ class _Onboarding05State extends State<OnboardingActivityFeed> {
       borderSide: BorderSide(color: fg, width: 1.5),
     );
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: SafeArea(
+    final bodyContent = SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(28),
           child: Column(
@@ -211,8 +210,13 @@ class _Onboarding05State extends State<OnboardingActivityFeed> {
             ],
           ),
         ),
-      ),
-    );
+      );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 }
 

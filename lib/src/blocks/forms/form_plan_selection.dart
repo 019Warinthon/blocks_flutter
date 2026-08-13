@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -8,7 +8,8 @@ import '../../theme/app_colors.dart';
 /// danger zone with account deletion.
 /// Web source: blocks.so/form-05
 class FormPlanSelection extends StatefulWidget {
-  const FormPlanSelection({super.key, this.onSave, this.onDeleteAccount});
+  final bool useScaffold;
+  const FormPlanSelection({ this.useScaffold = true, super.key, this.onSave, this.onDeleteAccount });
 
   final VoidCallback? onSave;
   final VoidCallback? onDeleteAccount;
@@ -102,9 +103,7 @@ class _Form05State extends State<FormPlanSelection> {
       ]),
     );
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: Center(
+    final bodyContent = Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
@@ -226,7 +225,12 @@ class _Form05State extends State<FormPlanSelection> {
             ),
           ),
         ),
-      ),
-    );
+      );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 }

@@ -10,18 +10,18 @@
 ```yaml
 # project อื่นเอาไปใช้แบบนี้
 dependencies:
-  blocks_flutter:
-    path: ../blocks_flutter # local
+  lux_blocks:
+    path: ../lux_blocks # local
     # หรือ
     git:
-      url: https://github.com/xxx/blocks_flutter
+      url: https://github.com/xxx/lux_blocks
     # หรือ (ถ้า publish pub.dev)
-    # blocks_flutter: ^1.0.0
+    # lux_blocks: ^1.0.0
 ```
 
 ```dart
 // แล้วใช้ได้เลย ไม่ต้อง copy code
-import 'package:blocks_flutter/blocks_flutter.dart';
+import 'package:lux_blocks/lux_blocks.dart';
 
 LoginScreen()
 BlocksButton(label: 'Sign in')

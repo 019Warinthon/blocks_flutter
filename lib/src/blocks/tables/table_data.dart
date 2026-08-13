@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -80,7 +80,13 @@ class _Table05State extends State<TableData> {
         child: GestureDetector(
           onTap: () => _sort(col),
           child: Row(children: [
-            Text(label, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: active ? fg : muted)),
+            Flexible(
+              child: Text(
+                label,
+                style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: active ? fg : muted),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
             const SizedBox(width: 2),
             Icon(
               active ? (_sortAsc ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded) : Icons.unfold_more_rounded,
@@ -181,11 +187,14 @@ class _Table05State extends State<TableData> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(children: [
-              Text(
-                'Page ${_page + 1} of $_totalPages · Showing ${_page * _pageSize + 1}–${(_page * _pageSize + rows.length)} of ${_allData.length}',
-                style: GoogleFonts.inter(fontSize: 13, color: muted),
+              Expanded(
+                child: Text(
+                  'Page ${_page + 1} of $_totalPages · Showing ${_page * _pageSize + 1}–${(_page * _pageSize + rows.length)} of ${_allData.length}',
+                  style: GoogleFonts.inter(fontSize: 13, color: muted),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
-              const Spacer(),
+              const SizedBox(width: 12),
               _PageButton(
                 icon: Icons.chevron_left_rounded,
                 enabled: _page > 0,

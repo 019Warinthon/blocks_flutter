@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,7 +7,8 @@ import '../../theme/app_colors.dart';
 /// User profile settings with avatar, name, bio, and social links.
 /// Web source: blocks.so/form-02
 class FormSideLabels extends StatefulWidget {
-  const FormSideLabels({super.key, this.onSave});
+  final bool useScaffold;
+  const FormSideLabels({ this.useScaffold = true, super.key, this.onSave });
 
   final void Function(Map<String, String> data)? onSave;
 
@@ -65,9 +66,7 @@ class _Form02State extends State<FormSideLabels> {
 
     final selectedColor = _avatarColors[_avatarColor];
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: Center(
+    final bodyContent = Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
@@ -213,8 +212,13 @@ class _Form02State extends State<FormSideLabels> {
             ),
           ),
         ),
-      ),
-    );
+      );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 }
 

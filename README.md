@@ -43,7 +43,7 @@ flutter pub get
 ## 🚀 Quick Start
 
 ```dart
-import 'package:blocks_flutter/blocks_flutter.dart';
+import 'package:lux_blocks/lux_blocks.dart';
 
 // Apply the theme
 MaterialApp(

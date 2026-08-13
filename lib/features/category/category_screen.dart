@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:blocks_flutter/blocks_flutter.dart';
+import 'package:lux_blocks/lux_blocks.dart';
 
 /// Generic screen that lists all blocks in a category.
 /// Each item shows the block's name and tapping opens a full-screen preview.

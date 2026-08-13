@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,7 +7,8 @@ import '../../theme/app_colors.dart';
 /// Multi-section feedback form with star rating, radio questions, and open text.
 /// Web source: blocks.so/form-04
 class FormPackageSelection extends StatefulWidget {
-  const FormPackageSelection({super.key, this.onSubmit});
+  final bool useScaffold;
+  const FormPackageSelection({ this.useScaffold = true, super.key, this.onSubmit });
 
   final void Function(Map<String, dynamic> data)? onSubmit;
 
@@ -45,9 +46,7 @@ class _Form04State extends State<FormPackageSelection> {
     final secondary = isDark ? AppColors.secondaryDark : AppColors.secondaryLight;
 
     if (_submitted) {
-      return Scaffold(
-        backgroundColor: bg,
-        body: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      final bodyContent = Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
           Container(
             width: 64, height: 64,
             decoration: const BoxDecoration(color: AppColors.successBackground, shape: BoxShape.circle),
@@ -57,8 +56,13 @@ class _Form04State extends State<FormPackageSelection> {
           Text('Thank you! 🎉', style: GoogleFonts.inter(fontSize: 22, fontWeight: FontWeight.w700, color: fg)),
           const SizedBox(height: 8),
           Text('Your feedback helps us improve.', style: GoogleFonts.inter(fontSize: 14, color: muted)),
-        ])),
-      );
+        ]));
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
     }
 
     Widget section(String title, String? subtitle, Widget child) => Container(
@@ -76,9 +80,7 @@ class _Form04State extends State<FormPackageSelection> {
       ]),
     );
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: Center(
+    final bodyContent = Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
@@ -210,7 +212,12 @@ class _Form04State extends State<FormPackageSelection> {
             ),
           ),
         ),
-      ),
-    );
+      );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 }

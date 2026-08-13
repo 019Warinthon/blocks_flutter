@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,13 +7,12 @@ import '../../theme/app_colors.dart';
 /// Social-only sign-in with Google, GitHub, Apple, and Microsoft.
 /// Web source: blocks.so/login-04
 class LoginSocialButtons extends StatelessWidget {
-  const LoginSocialButtons({
-    super.key,
+  final bool useScaffold;
+  const LoginSocialButtons({ this.useScaffold = true, super.key,
     this.onGoogle,
     this.onGitHub,
     this.onApple,
-    this.onMicrosoft,
-  });
+    this.onMicrosoft, });
 
   final VoidCallback? onGoogle;
   final VoidCallback? onGitHub;
@@ -57,9 +56,7 @@ class LoginSocialButtons extends StatelessWidget {
       ),
     ];
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: Center(
+    final bodyContent = Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
@@ -121,8 +118,13 @@ class LoginSocialButtons extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
+      );
+        return useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 }
 

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -7,7 +7,8 @@ import '../../theme/app_colors.dart';
 /// Onboarding step where the user sets up their name and avatar/photo.
 /// Web source: blocks.so/onboarding-04
 class OnboardingAccordion extends StatefulWidget {
-  const OnboardingAccordion({super.key, this.onContinue});
+  final bool useScaffold;
+  const OnboardingAccordion({ this.useScaffold = true, super.key, this.onContinue });
 
   final void Function(String name)? onContinue;
 
@@ -52,9 +53,7 @@ class _Onboarding04State extends State<OnboardingAccordion> {
     ];
     final selectedColor = avatarColors[_selectedAvatar];
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: SafeArea(
+    final bodyContent = SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(28),
           child: Column(
@@ -147,7 +146,12 @@ class _Onboarding04State extends State<OnboardingAccordion> {
             ],
           ),
         ),
-      ),
-    );
+      );
+        return widget.useScaffold
+            ? Scaffold(
+                backgroundColor: bg,
+                body: bodyContent,
+              )
+            : bodyContent;
   }
 }

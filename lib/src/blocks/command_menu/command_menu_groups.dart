@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -43,23 +43,86 @@ class _CommandMenu01State extends State<CommandMenuGroups> {
   int _selectedIndex = 0;
 
   static const _groups = [
-    _CommandGroup(label: 'Suggestions', items: [
-      _CommandItem(id: 'home',     label: 'Go to Home',    icon: Icons.home_outlined,            shortcut: '⌘H'),
-      _CommandItem(id: 'profile',  label: 'Go to Profile', icon: Icons.person_outline_rounded,   shortcut: '⌘P'),
-      _CommandItem(id: 'settings', label: 'Settings',      icon: Icons.settings_outlined,        shortcut: '⌘,'),
-    ]),
-    _CommandGroup(label: 'Projects', items: [
-      _CommandItem(id: 'proj1', label: 'Design System',        icon: Icons.palette_outlined,       iconColor: Color(0xFF8B5CF6)),
-      _CommandItem(id: 'proj2', label: 'Mobile App v2',        icon: Icons.phone_iphone_outlined,  iconColor: Color(0xFF3B82F6)),
-      _CommandItem(id: 'proj3', label: 'Analytics Dashboard',  icon: Icons.bar_chart_rounded,      iconColor: Color(0xFF10B981)),
-      _CommandItem(id: 'proj4', label: 'Marketing Site',       icon: Icons.language_outlined,      iconColor: Color(0xFFF59E0B)),
-    ]),
-    _CommandGroup(label: 'Actions', items: [
-      _CommandItem(id: 'new',    label: 'New Project',         icon: Icons.add_circle_outline_rounded, shortcut: '⌘N'),
-      _CommandItem(id: 'invite', label: 'Invite Team Member',  icon: Icons.person_add_alt_1_outlined),
-      _CommandItem(id: 'export', label: 'Export Data',         icon: Icons.download_outlined,          shortcut: '⌘E'),
-      _CommandItem(id: 'theme',  label: 'Toggle Theme',        icon: Icons.dark_mode_outlined,         shortcut: '⌘T'),
-    ]),
+    _CommandGroup(
+      label: 'Suggestions',
+      items: [
+        _CommandItem(
+          id: 'home',
+          label: 'Go to Home',
+          icon: Icons.home_outlined,
+          shortcut: '⌘H',
+        ),
+        _CommandItem(
+          id: 'profile',
+          label: 'Go to Profile',
+          icon: Icons.person_outline_rounded,
+          shortcut: '⌘P',
+        ),
+        _CommandItem(
+          id: 'settings',
+          label: 'Settings',
+          icon: Icons.settings_outlined,
+          shortcut: '⌘,',
+        ),
+      ],
+    ),
+    _CommandGroup(
+      label: 'Projects',
+      items: [
+        _CommandItem(
+          id: 'proj1',
+          label: 'Design System',
+          icon: Icons.palette_outlined,
+          iconColor: Color(0xFF8B5CF6),
+        ),
+        _CommandItem(
+          id: 'proj2',
+          label: 'Mobile App v2',
+          icon: Icons.phone_iphone_outlined,
+          iconColor: Color(0xFF3B82F6),
+        ),
+        _CommandItem(
+          id: 'proj3',
+          label: 'Analytics Dashboard',
+          icon: Icons.bar_chart_rounded,
+          iconColor: Color(0xFF10B981),
+        ),
+        _CommandItem(
+          id: 'proj4',
+          label: 'Marketing Site',
+          icon: Icons.language_outlined,
+          iconColor: Color(0xFFF59E0B),
+        ),
+      ],
+    ),
+    _CommandGroup(
+      label: 'Actions',
+      items: [
+        _CommandItem(
+          id: 'new',
+          label: 'New Project',
+          icon: Icons.add_circle_outline_rounded,
+          shortcut: '⌘N',
+        ),
+        _CommandItem(
+          id: 'invite',
+          label: 'Invite Team Member',
+          icon: Icons.person_add_alt_1_outlined,
+        ),
+        _CommandItem(
+          id: 'export',
+          label: 'Export Data',
+          icon: Icons.download_outlined,
+          shortcut: '⌘E',
+        ),
+        _CommandItem(
+          id: 'theme',
+          label: 'Toggle Theme',
+          icon: Icons.dark_mode_outlined,
+          shortcut: '⌘T',
+        ),
+      ],
+    ),
   ];
 
   List<({String groupLabel, _CommandItem item})> get _flatFiltered {
@@ -86,10 +149,14 @@ class _CommandMenu01State extends State<CommandMenuGroups> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bg = isDark ? AppColors.backgroundDark : AppColors.backgroundLight;
     final fg = isDark ? AppColors.foregroundDark : AppColors.foregroundLight;
-    final muted = isDark ? AppColors.mutedForegroundDark : AppColors.mutedForegroundLight;
+    final muted = isDark
+        ? AppColors.mutedForegroundDark
+        : AppColors.mutedForegroundLight;
     final border = isDark ? AppColors.borderDark : AppColors.borderLight;
     final card = isDark ? AppColors.cardDark : AppColors.cardLight;
-    final secondary = isDark ? AppColors.secondaryDark : AppColors.secondaryLight;
+    final secondary = isDark
+        ? AppColors.secondaryDark
+        : AppColors.secondaryLight;
 
     return Scaffold(
       backgroundColor: Colors.black.withValues(alpha: 0.35),
@@ -110,30 +177,34 @@ class _CommandMenu01State extends State<CommandMenuGroups> {
                   ),
                 ),
               ),
-              Container(
-                width: 560,
-                constraints: const BoxConstraints(maxHeight: 480),
-                decoration: BoxDecoration(
-                  color: card,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: border),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.25),
-                      blurRadius: 40,
-                      offset: const Offset(0, 12),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _buildSearchBar(fg, muted, border),
-                    Divider(height: 1, color: border),
-                    Flexible(child: _buildResults(fg, muted, border, bg, secondary)),
-                    Divider(height: 1, color: border),
-                    _buildFooter(muted),
-                  ],
+              Flexible(
+                child: Container(
+                  width: 560,
+                  constraints: const BoxConstraints(maxHeight: 480),
+                  decoration: BoxDecoration(
+                    color: card,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: border),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.25),
+                        blurRadius: 40,
+                        offset: const Offset(0, 12),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _buildSearchBar(fg, muted, border),
+                      Divider(height: 1, color: border),
+                      Flexible(
+                        child: _buildResults(fg, muted, border, bg, secondary),
+                      ),
+                      Divider(height: 1, color: border),
+                      _buildFooter(muted),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -190,7 +261,12 @@ class _CommandMenu01State extends State<CommandMenuGroups> {
   }
 
   Widget _buildResults(
-      Color fg, Color muted, Color border, Color bg, Color secondary) {
+    Color fg,
+    Color muted,
+    Color border,
+    Color bg,
+    Color secondary,
+  ) {
     if (_query.isEmpty) {
       return _buildGroupedResults(fg, muted, border, bg, secondary);
     }
@@ -200,7 +276,12 @@ class _CommandMenu01State extends State<CommandMenuGroups> {
   }
 
   Widget _buildGroupedResults(
-      Color fg, Color muted, Color border, Color bg, Color secondary) {
+    Color fg,
+    Color muted,
+    Color border,
+    Color bg,
+    Color secondary,
+  ) {
     return ListView(
       padding: const EdgeInsets.symmetric(vertical: 8),
       shrinkWrap: true,
@@ -216,14 +297,26 @@ class _CommandMenu01State extends State<CommandMenuGroups> {
   }
 
   Widget _buildFlatResults(
-      List<({String groupLabel, _CommandItem item})> flat,
-      Color fg, Color muted, Color border, Color bg, Color secondary) {
+    List<({String groupLabel, _CommandItem item})> flat,
+    Color fg,
+    Color muted,
+    Color border,
+    Color bg,
+    Color secondary,
+  ) {
     return ListView.builder(
       padding: const EdgeInsets.symmetric(vertical: 8),
       shrinkWrap: true,
       itemCount: flat.length,
-      itemBuilder: (context, i) =>
-          _buildItem(flat[i].item, fg, muted, border, bg, secondary, forcedIndex: i),
+      itemBuilder: (context, i) => _buildItem(
+        flat[i].item,
+        fg,
+        muted,
+        border,
+        bg,
+        secondary,
+        forcedIndex: i,
+      ),
     );
   }
 
@@ -260,7 +353,11 @@ class _CommandMenu01State extends State<CommandMenuGroups> {
 
   Widget _buildItem(
     _CommandItem item,
-    Color fg, Color muted, Color border, Color bg, Color secondary, {
+    Color fg,
+    Color muted,
+    Color border,
+    Color bg,
+    Color secondary, {
     int? forcedIndex,
   }) {
     final allFlat = _flatFiltered;
@@ -287,11 +384,7 @@ class _CommandMenu01State extends State<CommandMenuGroups> {
                   color: bg,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Icon(
-                  item.icon,
-                  size: 16,
-                  color: item.iconColor ?? fg,
-                ),
+                child: Icon(item.icon, size: 16, color: item.iconColor ?? fg),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -306,7 +399,10 @@ class _CommandMenu01State extends State<CommandMenuGroups> {
               ),
               if (item.shortcut != null)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: bg,
                     borderRadius: BorderRadius.circular(5),
