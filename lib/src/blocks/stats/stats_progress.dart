@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -34,13 +34,13 @@ class StatsProgress extends StatelessWidget {
           crossAxisCount: cols,
           crossAxisSpacing: 16,
           mainAxisSpacing: 16,
-          childAspectRatio: cols == 1 ? 4.0 : 2.2,
+          childAspectRatio: cols == 1 ? 2.8 : (cols == 2 ? 1.8 : 1.6),
         ),
         itemCount: _items.length,
         itemBuilder: (_, i) {
           final item = _items[i];
           return Container(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
               color: cardBg,
               borderRadius: BorderRadius.circular(AppColors.radiusXl),
@@ -49,12 +49,20 @@ class StatsProgress extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text(item.label, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w500, color: muted)),
-                  Text(item.value, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: fg)),
+                  Expanded(
+                    child: Text(
+                      item.label,
+                      style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500, color: muted),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(item.value, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: fg)),
                 ]),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 // Progress bar
                 ClipRRect(
                   borderRadius: BorderRadius.circular(AppColors.radiusFull),
@@ -66,7 +74,11 @@ class StatsProgress extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 6),
-                Text(item.sub, style: GoogleFonts.inter(fontSize: 11, color: muted)),
+                Text(
+                  item.sub,
+                  style: GoogleFonts.inter(fontSize: 11, color: muted),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ],
             ),
           );

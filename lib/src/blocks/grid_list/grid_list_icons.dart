@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -80,20 +80,16 @@ class GridListIcons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bg = isDark ? AppColors.backgroundDark : const Color(0xFFF9F9FB);
     final fg = isDark ? AppColors.foregroundDark : AppColors.foregroundLight;
     final muted = isDark ? AppColors.mutedForegroundDark : AppColors.mutedForegroundLight;
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: SafeArea(
-        child: Column(
-          children: [
-            _buildHeader(fg, muted),
-            Expanded(child: _buildGrid()),
-          ],
-        ),
-      ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildHeader(fg, muted),
+        _buildGrid(),
+      ],
     );
   }
 
@@ -101,22 +97,23 @@ class GridListIcons extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             'Everything you need',
-            textAlign: TextAlign.center,
+            textAlign: TextAlign.start,
             style: GoogleFonts.inter(
-              fontSize: 28,
+              fontSize: 22,
               fontWeight: FontWeight.w700,
               color: fg,
               height: 1.2,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Text(
-            'A powerful platform built for modern app development.\nAll the tools you need, in one place.',
-            textAlign: TextAlign.center,
-            style: GoogleFonts.inter(fontSize: 14, color: muted, height: 1.6),
+            'A powerful platform built for modern app development.',
+            textAlign: TextAlign.start,
+            style: GoogleFonts.inter(fontSize: 13, color: muted, height: 1.5),
           ),
         ],
       ),
@@ -127,6 +124,8 @@ class GridListIcons extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
       child: GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
         itemCount: _items.length,
         gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
           maxCrossAxisExtent: 300,

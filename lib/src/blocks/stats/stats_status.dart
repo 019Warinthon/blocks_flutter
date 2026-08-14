@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -33,14 +33,14 @@ class StatsStatus extends StatelessWidget {
           crossAxisCount: cols,
           crossAxisSpacing: 16,
           mainAxisSpacing: 16,
-          childAspectRatio: cols == 1 ? 3.5 : 2.0,
+          childAspectRatio: cols == 1 ? 2.6 : (cols == 2 ? 1.7 : 1.5),
         ),
         itemCount: _items.length,
         itemBuilder: (_, i) {
           final item = _items[i];
           final (dotColor, badgeBg, badgeFg) = _resolveStatus(item.status);
           return Container(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
               color: cardBg,
               borderRadius: BorderRadius.circular(AppColors.radiusXl),
@@ -48,10 +48,18 @@ class StatsStatus extends StatelessWidget {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text(item.label, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w500, color: muted)),
+                  Expanded(
+                    child: Text(
+                      item.label,
+                      style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w500, color: muted),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(color: badgeBg, borderRadius: BorderRadius.circular(AppColors.radiusFull)),
@@ -62,8 +70,18 @@ class StatsStatus extends StatelessWidget {
                     ]),
                   ),
                 ]),
-                Text(item.value, style: GoogleFonts.inter(fontSize: 26, fontWeight: FontWeight.w700, color: fg, letterSpacing: -0.5)),
-                Text(item.sub, style: GoogleFonts.inter(fontSize: 12, color: muted)),
+                const SizedBox(height: 6),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(item.value, style: GoogleFonts.inter(fontSize: 22, fontWeight: FontWeight.w700, color: fg, letterSpacing: -0.5)),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  item.sub,
+                  style: GoogleFonts.inter(fontSize: 11, color: muted),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ],
             ),
           );

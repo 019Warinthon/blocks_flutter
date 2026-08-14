@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 
@@ -69,7 +69,7 @@ class StatsTrending extends StatelessWidget {
             crossAxisCount: cols,
             crossAxisSpacing: 16,
             mainAxisSpacing: 16,
-            childAspectRatio: cols == 1 ? 3.2 : 1.9,
+            childAspectRatio: cols == 1 ? 2.6 : (cols == 2 ? 1.7 : 1.5),
           ),
           itemCount: _items.length,
           itemBuilder: (_, i) => _StatCard(
